@@ -257,8 +257,8 @@ Transform:
   m_GameObject: {fileID: 5318706951661954211}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1435325, y: 0.23647003, z: -4.08}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1.1435325, y: 0.26027, z: -4.013}
+  m_LocalScale: {x: 0.54038, y: 0.54038, z: 0.54038}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 302442520602052069}
@@ -518,7 +518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 5919977766159972746, guid: 24cf2f0bce83dd649ba5a99efdbcdf2a, type: 3}
   muzzle: {fileID: 4722349712198416847}
-  bulletSpeed: 20
+  bulletSpeed: 10
 --- !u!1 &7418471144984904871
 GameObject:
   m_ObjectHideFlags: 0
