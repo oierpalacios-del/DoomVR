@@ -3461,6 +3461,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PolyartCharacter PiuPiu
       objectReference: {fileID: 0}
+    - target: {fileID: 957289647587071622, guid: 94f35b288c010c742b3ac4aff08f3f93, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2926950894533405423, guid: 94f35b288c010c742b3ac4aff08f3f93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.5830255
