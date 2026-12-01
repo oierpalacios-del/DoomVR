@@ -6,15 +6,14 @@ public class EnemyBehaivor : MonoBehaviour
 {
     public EnemyData enemyData;
     private Transform player;
-
     [Header("Combat")]
+    private Spawner spawner;
     [SerializeField] private GameObject balaPrefab;
     [SerializeField] private Transform salidaPistola;
     [SerializeField] private float bulletSpeed = 30f;
 
     [Header("Movement")]
     [SerializeField] private NavMeshAgent agent;
-
     [Header("Obstacle Detection")]
     [SerializeField] private float detectionDistance = 1.5f;
     [SerializeField] private float detectionRadius = 0.4f;
@@ -23,7 +22,18 @@ public class EnemyBehaivor : MonoBehaviour
     private float attackTimer = 1f;
     private float attackTimerCooldown;
     private float dist;
-
+    public void SetSpawner(Spawner spawner)
+    {
+        this.spawner = spawner;
+    }
+    public void SetBulletPrefab(GameObject balaPrefab)
+    {
+        this.balaPrefab = balaPrefab;
+    }
+    public void SetSalidaPistola(Transform salidaPistola)
+    {
+        this.salidaPistola = salidaPistola;
+    }
     void Start()
     {
         attackTimerCooldown = attackTimer;
@@ -76,13 +86,6 @@ public class EnemyBehaivor : MonoBehaviour
             if (enemyData.dispara)
             {
                 Disparar();
-            }
-        }
-        else
-        {
-            if (!enemyData.vuela && agent != null)
-            {
-                agent.isStopped = true;
             }
         }
     }
@@ -149,6 +152,10 @@ public class EnemyBehaivor : MonoBehaviour
 
         if (enemyData.vidaActual <= 0)
         {
+            if(spawner != null)
+            {
+                spawner.Despawn();
+            }
             Destroy(gameObject);
         }
     }

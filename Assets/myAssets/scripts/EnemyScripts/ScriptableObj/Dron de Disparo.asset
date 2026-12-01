@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9e4df0266e5acb44a2e7f8e5acb7b13, type: 3}
   m_Name: Dron de Disparo
   m_EditorClassIdentifier: 
-  nombreEnemigo: Dron
+  nombreEnemigo: Dron Piu
   descripcionEnemigo: Dron que dispara
   vidaMax: 3
   vidaActual: 3
