@@ -5,19 +5,14 @@ public class StatsManager : MonoBehaviour
     public static StatsManager Instance;
     public PlayerHealth player;
     [Header("Combat Stats")]
-    public float damage;
-    public float weaponRange;
-    public float knockbackForce;
-    public float knockbackTime;
-    public float stunTime;
-    //public int habilCooldown;
-    //public float habilDamage;
-    public float meeleDefense;
+    public int damageMin;
+    public int damageMax;
+    public int bulletMax;
+    public int bulletActual;
+
     [Header("Movement Stats")]
     public float speed;
-    public float ClimbSpeed;
     public int stamina;
-    public int staminaSinItem;
     public int staminalimit;
     public float jumpSpeed;
 
@@ -38,21 +33,15 @@ public class StatsManager : MonoBehaviour
     }
     void Start()
     {
-        //maxHealth = 120;
-        //staminalimit = 120;
-        //damage = 10;
-        //weaponRange = 10;
-        //knockbackForce = 2;
-        //knockbackTime = 0.15f;
-        //stunTime = 2;
-        //meeleDefense = 0;
-        //habilCooldown = 10;
-        //habilDamage = 10;
-        //currentHealth = maxHealth;
-        //ClimbSpeed = 3;
-        //speed = 12;
-        //staminalimit = 120;
-        //jumpHeight = 2;
+        damageMin = 1;
+        damageMax = 3;
+        maxHealth = 100;
+        staminalimit = 120;
+        currentHealth = maxHealth;
+        speed = 12;
+        jumpSpeed = 2;
+        bulletMax = 100;
+        bulletActual = bulletMax;
     }
     public void ChangeStamina(int amount)
     {
@@ -61,9 +50,25 @@ public class StatsManager : MonoBehaviour
             stamina += amount;
         }
     }
+    public void ChangeBulletAmount(int amount)
+    {
+        if (bulletActual + amount <= bulletMax)
+        {
+            bulletActual += amount;
+            
+        }
+    }
     public void UpdateJumpSpeed(float amount)
     {
         jumpSpeed += amount;
+    }
+    public void UpdateBulletMax(int amount)
+    {
+        bulletMax += amount;
+    }
+    public void UpdateBulletActual(int amount)
+    {
+        bulletActual += amount;
     }
     public void UpdateCurrentHealth(int amount)
     {
@@ -77,16 +82,12 @@ public class StatsManager : MonoBehaviour
     {
         speed += amount;
     }
-    public void UpdateStamina(int amount)
+    public void UpdateMeeleMaxDamage(int amount)
     {
-        stamina += amount;
+        damageMax += amount;
     }
-    public void UpdateFisicDefense(float amount)
+    public void UpdateMeeleMinDamage(int amount)
     {
-        meeleDefense += amount;
-    }
-    public void UpdateMeeleDamage(float amount)
-    {
-        damage += amount;
+        damageMin += amount;
     }
 }
