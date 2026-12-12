@@ -684,7 +684,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 361894379}
-  - component: {fileID: 361894380}
   m_Layer: 0
   m_Name: GrenadeSpawnPoint
   m_TagString: Untagged
@@ -707,24 +706,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1990414296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &361894380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361894378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bbffd24b3106f4a93e14203d9f7571, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxGrenades: 3
-  currentGrenades: 3
-  grenadePrefab: {fileID: 2208713942561072962, guid: 9f16ef9e4d7322745a4c2ecac121b5db, type: 3}
-  rightInteractor: {fileID: 1410676915}
-  grenadeSpawnPoint: {fileID: 361894379}
-  grenadesText: {fileID: 707313104}
 --- !u!1 &421848383
 GameObject:
   m_ObjectHideFlags: 0
@@ -3161,11 +3142,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxGrenades: 3
-  currentGrenades: 3
+  currentGrenades: 2
   grenadePrefab: {fileID: 2208713942561072962, guid: 9f16ef9e4d7322745a4c2ecac121b5db, type: 3}
-  rightInteractor: {fileID: 0}
+  rightInteractor: {fileID: 1410676915}
   grenadeSpawnPoint: {fileID: 361894379}
-  grenadesText: {fileID: 0}
+  grenadesText: {fileID: 707313104}
 --- !u!1 &196977305468683332
 GameObject:
   m_ObjectHideFlags: 0
