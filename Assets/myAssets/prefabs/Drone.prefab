@@ -102,11 +102,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f7883d87dd338f4fbb8f560de9d3f8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyData: {fileID: 0}
+  enemyData: {fileID: 11400000, guid: 412ace4360390194091d6cd1dac6a383, type: 2}
   balaPrefab: {fileID: 0}
   salidaPistola: {fileID: 0}
   bulletSpeed: 20
   agent: {fileID: 0}
+  detectionDistance: 1.5
+  detectionRadius: 0.4
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!136 &6340960696578491198
 CapsuleCollider:
   m_ObjectHideFlags: 0
