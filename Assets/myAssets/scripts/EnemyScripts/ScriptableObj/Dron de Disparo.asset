@@ -21,6 +21,6 @@ MonoBehaviour:
   damageMax: 3
   detectRange: 120
   stopRange: 10
-  prefab: {fileID: 7850819154157568618, guid: 1a047a8a795c8fb409af94fa234d1a48, type: 3}
+  prefab: {fileID: 1393827763054895606, guid: 9ba2aa817d80a5941a401214ed8c882b, type: 3}
   vuela: 1
   dispara: 1
