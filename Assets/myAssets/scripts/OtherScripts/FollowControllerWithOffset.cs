@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -28,17 +29,20 @@ public class FollowLeftController : MonoBehaviour
         transform.position = leftController.position + leftController.rotation * positionOffset;
         transform.rotation = leftController.rotation * rotationOffset;
 
-        InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-        bool triggerPressed = false;
+        // Leer el botón B del mando derecho
+        InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+
+        bool buttonBPressed = false;
+
         if (device.isValid)
         {
-            device.TryGetFeatureValue(CommonUsages.trigger, out float triggerValue);
-            triggerPressed = triggerValue > 0.1f;
+            device.TryGetFeatureValue(CommonUsages.secondaryButton, out buttonBPressed);
         }
 
-        if (triggerPressed != isActive)
+        // Activar mientras se mantiene pulsado
+        if (buttonBPressed != isActive)
         {
-            isActive = triggerPressed;
+            isActive = buttonBPressed;
             SetShieldActive(isActive);
         }
     }
@@ -52,6 +56,7 @@ public class FollowLeftController : MonoBehaviour
         if (objetoIgnorado != null)
         {
             Collider otherCollider = objetoIgnorado.GetComponent<Collider>();
+
             if (otherCollider != null)
             {
                 foreach (var c in colliders)
