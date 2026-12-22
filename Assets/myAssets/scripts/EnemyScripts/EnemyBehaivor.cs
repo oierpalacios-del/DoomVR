@@ -11,7 +11,7 @@ public class EnemyBehaivor : MonoBehaviour
     private Spawner spawner;
     [SerializeField] private GameObject balaPrefab;
     [SerializeField] private Transform salidaPistola;
-    [SerializeField] private float bulletSpeed = 30f;
+    [SerializeField] private float bulletSpeed = 100f;
 
     [Header("Movement")]
     [SerializeField] private NavMeshAgent agent;

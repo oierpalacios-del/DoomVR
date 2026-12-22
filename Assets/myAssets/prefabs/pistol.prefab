@@ -518,7 +518,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 5919977766159972746, guid: 24cf2f0bce83dd649ba5a99efdbcdf2a, type: 3}
   muzzle: {fileID: 4722349712198416847}
-  bulletSpeed: 10
+  bulletSpeed: 100
+  updater: {fileID: 0}
 --- !u!1 &7418471144984904871
 GameObject:
   m_ObjectHideFlags: 0

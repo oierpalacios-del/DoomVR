@@ -127,6 +127,7 @@ public class PlayerMovement : MonoBehaviour
         corriendo = pulsado && moviendose && !agotado && StatsManager.Instance.stamina > 0;
 
         moveProvider.moveSpeed = corriendo ? 2f * StatsManager.Instance.speed : StatsManager.Instance.speed;
+        Debug.Log("Velocidad jugador: " + moveProvider.moveSpeed);
 
         if (staminaCooldownTimer <= 0)
         {

@@ -7,7 +7,7 @@ public class VRGun : MonoBehaviour
 {
     public GameObject bulletPrefab;
     public Transform muzzle;
-    public float bulletSpeed = 30f;
+    public float bulletSpeed = 100f;
     private XRGrabInteractable grab;
     [SerializeField] private UIUpdater updater;
 
@@ -45,7 +45,6 @@ public class VRGun : MonoBehaviour
 
             if (rb != null)
                 rb.linearVelocity = muzzle.forward * bulletSpeed;
-
             Destroy(bullet, 5f);
             StatsManager.Instance.ChangeBulletAmount(-1);
             updater.UpdateMunicion(StatsManager.Instance.bulletActual, StatsManager.Instance.bulletMax);

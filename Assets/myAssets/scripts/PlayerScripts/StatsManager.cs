@@ -55,7 +55,6 @@ public class StatsManager : MonoBehaviour
         if (bulletActual + amount <= bulletMax)
         {
             bulletActual += amount;
-            
         }
     }
     public void UpdateJumpSpeed(float amount)
