@@ -6,6 +6,7 @@ public class EnemyBehaivor : MonoBehaviour
 {
     public EnemyData enemyData;
     private Transform player;
+
     [Header("Combat")]
     private Spawner spawner;
     [SerializeField] private GameObject balaPrefab;
@@ -14,26 +15,34 @@ public class EnemyBehaivor : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private NavMeshAgent agent;
+
     [Header("Obstacle Detection")]
     [SerializeField] private float detectionDistance = 1.5f;
     [SerializeField] private float detectionRadius = 0.4f;
     [SerializeField] private LayerMask obstacleLayers;
 
+    [Header("Rotation")]
+    [SerializeField] private float rotationSpeed = 360f;
+
     private float attackTimer = 1f;
     private float attackTimerCooldown;
     private float dist;
+
     public void SetSpawner(Spawner spawner)
     {
         this.spawner = spawner;
     }
+
     public void SetBulletPrefab(GameObject balaPrefab)
     {
         this.balaPrefab = balaPrefab;
     }
+
     public void SetSalidaPistola(Transform salidaPistola)
     {
         this.salidaPistola = salidaPistola;
     }
+
     void Start()
     {
         attackTimerCooldown = attackTimer;
@@ -42,11 +51,17 @@ public class EnemyBehaivor : MonoBehaviour
         {
             agent = GetComponent<NavMeshAgent>();
         }
+
+        // Evitar que el NavMeshAgent controle la rotación
+        if (agent != null)
+        {
+            agent.updateRotation = false;
+        }
     }
 
     void Update()
     {
-        if (attackTimerCooldown >= 0)
+        if (attackTimerCooldown > 0)
         {
             attackTimerCooldown -= Time.deltaTime;
         }
@@ -57,37 +72,89 @@ public class EnemyBehaivor : MonoBehaviour
                 GameObject.FindGameObjectWithTag("Player");
 
             if (playerObject == null)
+            {
+                Debug.LogWarning("No se encuentra ningún objeto con tag Player");
                 return;
+            }
 
             player = playerObject.transform;
         }
 
         dist = Vector3.Distance(transform.position, player.position);
 
-        if (dist > enemyData.stopRange &&
-            dist < enemyData.detectRange)
+        // Si el jugador está dentro del rango de detección
+        if (dist <= enemyData.detectRange)
         {
-            if (enemyData.vuela)
+            Debug.Log("ENEMIGO: Player detectado");
+
+            // Girar hacia el jugador
+            MirarAlJugador();
+
+            // Si está fuera del rango de parada, perseguirlo
+            if (dist > enemyData.stopRange)
             {
-                MoverVolador();
+                if (enemyData.vuela)
+                {
+                    MoverVolador();
+                }
+                else
+                {
+                    MoverTerrestre();
+                }
             }
             else
             {
-                MoverTerrestre();
+                // Si está suficientemente cerca, detenerse
+                if (!enemyData.vuela && agent != null)
+                {
+                    agent.isStopped = true;
+                }
+
+                // Atacar si puede disparar
+                if (enemyData.dispara)
+                {
+                    Disparar();
+                }
             }
         }
-        else if (dist <= enemyData.stopRange)
+        else
         {
+            // Si el jugador está fuera del rango, detener el movimiento terrestre
             if (!enemyData.vuela && agent != null)
             {
                 agent.isStopped = true;
             }
-
-            if (enemyData.dispara)
-            {
-                Disparar();
-            }
         }
+    }
+
+    // --------------------------------
+    // MIRAR AL JUGADOR
+    // --------------------------------
+
+    private void MirarAlJugador()
+    {
+        if (player == null)
+            return;
+
+        // Calcular dirección hacia el jugador
+        Vector3 direction = player.position - transform.position;
+
+        // Evitar inclinaciones verticales
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        // Calcular rotación objetivo
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        // Girar progresivamente hacia el jugador
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            rotationSpeed * Time.deltaTime
+        );
     }
 
     // --------------------------------
@@ -99,10 +166,6 @@ public class EnemyBehaivor : MonoBehaviour
         Vector3 direction =
             (player.position - transform.position).normalized;
 
-        transform.rotation = Quaternion.LookRotation(direction);
-
-        // Comprobar si existe un obstáculo delante
-
         bool obstacle = Physics.SphereCast(
             transform.position,
             detectionRadius,
@@ -113,14 +176,10 @@ public class EnemyBehaivor : MonoBehaviour
             QueryTriggerInteraction.Ignore
         );
 
-        // Si hay un obstáculo, no avanzar
-
         if (obstacle)
         {
             return;
         }
-
-        // Movimiento normal
 
         transform.position = Vector3.MoveTowards(
             transform.position,
@@ -152,10 +211,11 @@ public class EnemyBehaivor : MonoBehaviour
 
         if (enemyData.vidaActual <= 0)
         {
-            if(spawner != null)
+            if (spawner != null)
             {
                 spawner.Despawn();
             }
+
             Destroy(gameObject);
         }
     }
