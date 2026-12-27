@@ -436,7 +436,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 153288549}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -445,7 +445,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &153288551
 MonoBehaviour:
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 7
   nombreNivel: Memoria RAM
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_RAM
@@ -724,9 +724,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 693670359}
   etiquetaTexto: {fileID: 1997659961}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 0.2, g: 0.55, b: 1, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &182442234
@@ -1571,7 +1577,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355329072}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1580,7 +1586,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &355329074
 MonoBehaviour:
@@ -2389,7 +2395,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611891565}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2398,7 +2404,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &611891567
 MonoBehaviour:
@@ -2676,7 +2682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 1
   nombreNivel: "Fuente de Energ\xEDa"
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 0
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_PSU
@@ -2687,9 +2693,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 2047029342}
   etiquetaTexto: {fileID: 153288551}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 1, g: 0.85, b: 0.1, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &650405250
@@ -2899,7 +2911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 4
   nombreNivel: "CPU (N\xFAcleo)"
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_CPU
@@ -2910,9 +2922,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 324100623}
   etiquetaTexto: {fileID: 1316704401}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 1, g: 0.15, b: 0.25, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &685227075
@@ -3122,7 +3140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 6
   nombreNivel: Almacenamiento
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_Storage
@@ -3133,9 +3151,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 627716731}
   etiquetaTexto: {fileID: 355329074}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 0.2, g: 1, b: 0.45, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &691558775
@@ -3535,7 +3559,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 766700070}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3544,7 +3568,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &766700072
 MonoBehaviour:
@@ -3695,11 +3719,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 779281856}
-  - component: {fileID: 779281859}
   - component: {fileID: 779281858}
-  - component: {fileID: 779281857}
+  - component: {fileID: 779281860}
   m_Layer: 0
-  m_Name: Placeholder_PC_3D (Reemplazar)
+  m_Name: Mapa_PC_3D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3714,57 +3737,12 @@ Transform:
   m_GameObject: {fileID: 779281855}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.55, z: 0}
-  m_LocalScale: {x: 2.4, y: 3.2, z: 0.9}
+  m_LocalPosition: {x: 0, y: 0.54, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1670331471}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &779281857
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 779281855}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2039983900}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &779281858
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3784,16 +3762,36 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!33 &779281859
-MeshFilter:
+  m_Size: {x: 2.4, y: 3.2, z: 0.85}
+  m_Center: {x: 0, y: 1.6, z: 0}
+--- !u!114 &779281860
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779281855}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7c4e91f2a3846d5901e5c8b4f7a2d61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  forzarNivelPrueba: 0
+  mostrarTodosDesbloqueados: 0
+  velocidadVentiladorNormal: 140
+  velocidadVentiladorActivo: 360
+  velocidadPulso: 3.5
+  emisionCompletado: 0.85
+  emisionActivoMin: 1.6
+  emisionActivoMax: 4
+  coloresNivel:
+  - {r: 1, g: 0.85, b: 0.1, a: 1}
+  - {r: 0, g: 0.9, b: 1, a: 1}
+  - {r: 1, g: 0.45, b: 0.1, a: 1}
+  - {r: 1, g: 0.15, b: 0.25, a: 1}
+  - {r: 0.85, g: 0.15, b: 1, a: 1}
+  - {r: 0.2, g: 1, b: 0.45, a: 1}
+  - {r: 0.2, g: 0.55, b: 1, a: 1}
 --- !u!1 &788111584
 GameObject:
   m_ObjectHideFlags: 0
@@ -3956,7 +3954,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 820603072}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3965,7 +3963,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &820603074
 MonoBehaviour:
@@ -5117,7 +5115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 3
   nombreNivel: "Refrigeraci\xF3n"
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_Cooling
@@ -5128,9 +5126,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 1859688575}
   etiquetaTexto: {fileID: 611891567}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 1, g: 0.45, b: 0.1, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &1010300768
@@ -6556,7 +6560,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316704399}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6565,7 +6569,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1316704401
 MonoBehaviour:
@@ -8008,8 +8012,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1670331470}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.2}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -6.71}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8017,7 +8021,7 @@ Transform:
   - {fileID: 723026580}
   - {fileID: 779281856}
   m_Father: {fileID: 330925512}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1703815998
 GameObject:
   m_ObjectHideFlags: 0
@@ -8068,7 +8072,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 5
   nombreNivel: "Tarjeta Gr\xE1fica"
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_GPU
@@ -8079,9 +8083,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 2043085107}
   etiquetaTexto: {fileID: 820603074}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 0.85, g: 0.15, b: 1, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &1703816001
@@ -9586,7 +9596,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1997659959}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 3.25, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9595,7 +9605,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 3.25}
-  m_SizeDelta: {x: 3.0, y: 1.0}
+  m_SizeDelta: {x: 3, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1997659961
 MonoBehaviour:
@@ -10111,7 +10121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indiceNivel: 2
   nombreNivel: Placa Madre
-  forzarDesbloqueado: 1
+  forzarDesbloqueado: 0
   tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_Motherboard
@@ -10122,9 +10132,15 @@ MonoBehaviour:
   anilloRenderer: {fileID: 1599772533}
   etiquetaTexto: {fileID: 766700072}
   particulasActivas: {fileID: 0}
+  cilindroEnergia: {fileID: 0}
   colorActivo: {r: 0, g: 0.9, b: 1, a: 1}
   colorBloqueado: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   intensidadEmisionActiva: 2.5
+  alturaCilindro: 2.4
+  brilloCilindroNormal: 2.2
+  brilloCilindroCuentaAtras: 4.5
+  scrollCilindroNormal: -0.2
+  scrollCilindroCuentaAtras: -0.85
   tasaParticulasNormal: 10
   tasaParticulasCuentaAtras: 28
 --- !u!114 &2115369330
@@ -12079,7 +12095,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.9500003
+      value: -1.77
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.w
