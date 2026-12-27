@@ -113,35 +113,42 @@ public class PlayerMovement : MonoBehaviour
             staminaCooldownTimer -= Time.deltaTime;
         }
 
-
-        if (StatsManager.Instance.stamina <= 0)
+        if(StatsManager.Instance != null)
         {
-            agotado = true;
+            if (StatsManager.Instance.stamina <= 0)
+            {
+                agotado = true;
+            }
+            if (agotado && StatsManager.Instance.stamina >= 20f)
+            {
+                agotado = false;
+            }
         }
-        if (agotado && StatsManager.Instance.stamina >= 20f)
-        {
-            agotado = false;
-        }
+        
 
         bool moviendose = moveAction != null && moveAction.action.ReadValue<Vector2>().magnitude > moveThreshold;
         corriendo = pulsado && moviendose && !agotado && StatsManager.Instance.stamina > 0;
+        if (StatsManager.Instance != null)
+            moveProvider.moveSpeed = corriendo ? 2f * StatsManager.Instance.speed : StatsManager.Instance.speed;
+        // Debug.Log("Velocidad jugador: " + moveProvider.moveSpeed);
 
-        moveProvider.moveSpeed = corriendo ? 2f * StatsManager.Instance.speed : StatsManager.Instance.speed;
-        Debug.Log("Velocidad jugador: " + moveProvider.moveSpeed);
-
-        if (staminaCooldownTimer <= 0)
+        if (StatsManager.Instance != null)
         {
-            if (corriendo)
+            if (staminaCooldownTimer <= 0)
             {
-                StatsManager.Instance.ChangeStamina(-3);
-                staminaCooldownTimer = staminaCooldown;
-            }
-            else if (StatsManager.Instance.stamina < StatsManager.Instance.staminalimit)
-            {
-                StatsManager.Instance.ChangeStamina(1);
-                staminaCooldownTimer = staminaCooldown;
+                if (corriendo)
+                {
+                    StatsManager.Instance.ChangeStamina(-3);
+                    staminaCooldownTimer = staminaCooldown;
+                }
+                else if (StatsManager.Instance.stamina < StatsManager.Instance.staminalimit)
+                {
+                    StatsManager.Instance.ChangeStamina(1);
+                    staminaCooldownTimer = staminaCooldown;
+                }
             }
         }
+            
 
         // --- Jump ---
 
@@ -164,6 +171,7 @@ public class PlayerMovement : MonoBehaviour
         verticalVelocity += Physics.gravity.y * Time.deltaTime;
 
         controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
-        uiUpdater.UpdateStamina(StatsManager.Instance.stamina, StatsManager.Instance.staminalimit);
+        if (StatsManager.Instance != null)
+            uiUpdater.UpdateStamina(StatsManager.Instance.stamina, StatsManager.Instance.staminalimit);
     }
 }   
