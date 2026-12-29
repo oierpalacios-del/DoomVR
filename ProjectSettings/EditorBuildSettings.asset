@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/myAssets/Scenes/Nivel_PSU.unity
     guid: f9c3d04b2e5a4927c43f8d0a5b1e2c34
-  - enabled: 1
+  - enabled: 0
     path: Assets/myAssets/Scenes/seleccionadorNivel.unity
     guid: 1ec44c1e1005a6c43afbd18e7bc15f3d
-  - enabled: 1
+  - enabled: 0
     path: Assets/myAssets/Scenes/level1_prov.unity
     guid: 56d99e1bcdcd06a409e673bd9a2edf46
-  - enabled: 1
+  - enabled: 0
     path: Assets/myAssets/Scenes/level2_prov.unity
     guid: 13005059bc49f114eac493342757484f
   - enabled: 0
