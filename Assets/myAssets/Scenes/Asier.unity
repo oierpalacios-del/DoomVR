@@ -2683,7 +2683,7 @@ MonoBehaviour:
   indiceNivel: 1
   nombreNivel: "Fuente de Energ\xEDa"
   forzarDesbloqueado: 0
-  tipoDestino: 0
+  tipoDestino: 1
   destinoLocal: {fileID: 0}
   nombreEscena: Nivel_PSU
   xrOrigin: {fileID: 0}

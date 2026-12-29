@@ -246,18 +246,23 @@ public class PCMap3D : MonoBehaviour
         const float D = 0.85f;
         const float T = 0.10f;
 
-        // Fondo, arriba, abajo, lados
-        CrearCaja(r, "Chasis_Fondo", new Vector3(0f, H * 0.5f, D * 0.5f - T * 0.5f), new Vector3(W, H, T), matChasisOscuro);
+        // Fondo, arriba, abajo, lados (sin caras superpuestas / z-fighting)
+        float innerW = W - T * 2f;
+        float innerH = H - T * 2f;
         CrearCaja(r, "Chasis_Techo", new Vector3(0f, H - T * 0.5f, 0f), new Vector3(W, T, D), matChasis);
         CrearCaja(r, "Chasis_Base", new Vector3(0f, T * 0.5f, 0f), new Vector3(W, T, D), matChasis);
-        CrearCaja(r, "Chasis_Izq", new Vector3(-W * 0.5f + T * 0.5f, H * 0.5f, 0f), new Vector3(T, H, D), matChasis);
-        CrearCaja(r, "Chasis_Der", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, 0f), new Vector3(T, H, D), matChasis);
+        CrearCaja(r, "Chasis_Izq", new Vector3(-W * 0.5f + T * 0.5f, H * 0.5f, 0f), new Vector3(T, innerH, D), matChasis);
+        CrearCaja(r, "Chasis_Der", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, 0f), new Vector3(T, innerH, D), matChasis);
+        CrearCaja(r, "Chasis_Fondo", new Vector3(0f, H * 0.5f, D * 0.5f - T * 0.5f), new Vector3(innerW, innerH, T), matChasisOscuro);
 
-        // Marcos frontales sutiles
-        CrearCaja(r, "Marco_Sup", new Vector3(0f, H - 0.11f, -D * 0.5f + 0.03f), new Vector3(W, 0.06f, 0.06f), matMetal);
-        CrearCaja(r, "Marco_Inf", new Vector3(0f, 0.11f, -D * 0.5f + 0.03f), new Vector3(W, 0.06f, 0.06f), matMetal);
-        CrearCaja(r, "Marco_Izq", new Vector3(-W * 0.5f + 0.11f, H * 0.5f, -D * 0.5f + 0.03f), new Vector3(0.06f, H - 0.2f, 0.06f), matMetal);
-        CrearCaja(r, "Marco_Der", new Vector3(W * 0.5f - 0.11f, H * 0.5f, -D * 0.5f + 0.03f), new Vector3(0.06f, H - 0.2f, 0.06f), matMetal);
+        // Marcos frontales interiores (remetidos, sin chocar con la caja ni entre sí)
+        const float mf = 0.055f;
+        const float md = 0.05f;
+        float mz = -D * 0.5f + md * 0.5f + 0.01f;
+        CrearCaja(r, "Marco_Sup", new Vector3(0f, H - T - mf * 0.5f, mz), new Vector3(innerW, mf, md), matMetal);
+        CrearCaja(r, "Marco_Inf", new Vector3(0f, T + mf * 0.5f, mz), new Vector3(innerW, mf, md), matMetal);
+        CrearCaja(r, "Marco_Izq", new Vector3(-W * 0.5f + T + mf * 0.5f, H * 0.5f, mz), new Vector3(mf, innerH - mf * 2f, md), matMetal);
+        CrearCaja(r, "Marco_Der", new Vector3(W * 0.5f - T - mf * 0.5f, H * 0.5f, mz), new Vector3(mf, innerH - mf * 2f, md), matMetal);
 
         // Pasacables oscuros en el panel trasero
         CrearCaja(r, "Pasacables_1", new Vector3(0.86f, 2.1f, 0.31f), new Vector3(0.18f, 0.65f, 0.04f), matOscuro);
@@ -296,11 +301,11 @@ public class PCMap3D : MonoBehaviour
         // PCB principal
         CrearCaja(p, "Mobo_PCB", new Vector3(-0.08f, 1.94f, 0.28f), new Vector3(1.68f, 2.0f, 0.05f), matPCB);
 
-        // Borde neón de la placa
+        // Borde neón de la placa (sin solaparse en las esquinas)
         CrearCaja(p, "Mobo_Neon_Sup", new Vector3(-0.08f, 2.93f, 0.245f), new Vector3(1.68f, 0.045f, 0.03f), matNeon);
         CrearCaja(p, "Mobo_Neon_Inf", new Vector3(-0.08f, 0.95f, 0.245f), new Vector3(1.68f, 0.045f, 0.03f), matNeon);
-        CrearCaja(p, "Mobo_Neon_Izq", new Vector3(-0.91f, 1.94f, 0.245f), new Vector3(0.045f, 2.0f, 0.03f), matNeon);
-        CrearCaja(p, "Mobo_Neon_Der", new Vector3(0.75f, 1.94f, 0.245f), new Vector3(0.045f, 2.0f, 0.03f), matNeon);
+        CrearCaja(p, "Mobo_Neon_Izq", new Vector3(-0.91f, 1.94f, 0.245f), new Vector3(0.045f, 1.935f, 0.03f), matNeon);
+        CrearCaja(p, "Mobo_Neon_Der", new Vector3(0.75f, 1.94f, 0.245f), new Vector3(0.045f, 1.935f, 0.03f), matNeon);
 
         // Conector 24 pines derecha
         CrearCaja(p, "Mobo_24Pin", new Vector3(0.67f, 1.95f, 0.22f), new Vector3(0.10f, 0.52f, 0.08f), matOscuro);
@@ -349,10 +354,10 @@ public class PCMap3D : MonoBehaviour
         // Sustrato/marco del núcleo visible alrededor del cooler
         Vector3 pos = new Vector3(-0.08f, 2.26f, 0.20f);
         CrearCaja(p, "CPU_Sustrato", pos, new Vector3(0.72f, 0.72f, 0.07f), matChasisOscuro);
-        CrearCaja(p, "CPU_Borde_Sup", pos + new Vector3(0f, 0.36f, -0.03f), new Vector3(0.76f, 0.055f, 0.05f), matNeon);
-        CrearCaja(p, "CPU_Borde_Inf", pos + new Vector3(0f, -0.36f, -0.03f), new Vector3(0.76f, 0.055f, 0.05f), matNeon);
-        CrearCaja(p, "CPU_Borde_Izq", pos + new Vector3(-0.36f, 0f, -0.03f), new Vector3(0.055f, 0.76f, 0.05f), matNeon);
-        CrearCaja(p, "CPU_Borde_Der", pos + new Vector3(0.36f, 0f, -0.03f), new Vector3(0.055f, 0.76f, 0.05f), matNeon);
+        CrearCaja(p, "CPU_Borde_Sup", pos + new Vector3(0f, 0.36f, -0.03f), new Vector3(0.775f, 0.055f, 0.05f), matNeon);
+        CrearCaja(p, "CPU_Borde_Inf", pos + new Vector3(0f, -0.36f, -0.03f), new Vector3(0.775f, 0.055f, 0.05f), matNeon);
+        CrearCaja(p, "CPU_Borde_Izq", pos + new Vector3(-0.36f, 0f, -0.03f), new Vector3(0.055f, 0.665f, 0.05f), matNeon);
+        CrearCaja(p, "CPU_Borde_Der", pos + new Vector3(0.36f, 0f, -0.03f), new Vector3(0.055f, 0.665f, 0.05f), matNeon);
     }
 
     private void ConstruirGPU(ZonaComponente z, Transform r)

@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/myAssets/Scenes/Asier.unity
+    guid: c55b3e619a504e84fbfe39b0462cdf06
+  - enabled: 1
+    path: Assets/myAssets/Scenes/Nivel_PSU.unity
+    guid: f9c3d04b2e5a4927c43f8d0a5b1e2c34
+  - enabled: 1
     path: Assets/myAssets/Scenes/seleccionadorNivel.unity
     guid: 1ec44c1e1005a6c43afbd18e7bc15f3d
   - enabled: 1
