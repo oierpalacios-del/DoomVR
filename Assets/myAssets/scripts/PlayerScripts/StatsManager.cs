@@ -38,11 +38,11 @@ public class StatsManager : MonoBehaviour
         maxHealth = 100;
         staminalimit = 120;
         currentHealth = maxHealth;
-        speed = 12;
-        jumpSpeed = 2;
+        speed = 2;
+        jumpSpeed = 5;
         bulletMax = 100;
         bulletActual = bulletMax;
-        stamina = 120;
+        stamina = staminalimit;
     }
     public void ChangeStamina(int amount)
     {
