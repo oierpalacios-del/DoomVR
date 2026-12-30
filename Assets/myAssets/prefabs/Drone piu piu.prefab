@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: b72578e6baaf3d24ba005effecdd4312, type: 2}
-  balaPrefab: {fileID: 8268585209368961440, guid: 1e056b736bcc151408ae1d1a9a7d923e, type: 3}
+  balaPrefab: {fileID: 2018397486143810941, guid: 1e056b736bcc151408ae1d1a9a7d923e, type: 3}
   salidaPistola: {fileID: 8838972302935441169}
   bulletSpeed: 20
   agent: {fileID: 0}
