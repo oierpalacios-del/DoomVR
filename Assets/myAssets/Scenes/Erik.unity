@@ -1066,6 +1066,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: proyectil_enemigo
       objectReference: {fileID: 0}
+    - target: {fileID: 2018397486143810941, guid: 1e056b736bcc151408ae1d1a9a7d923e, type: 3}
+      propertyPath: m_TagString
+      value: bullet
+      objectReference: {fileID: 0}
     - target: {fileID: 3153443457363393488, guid: 1e056b736bcc151408ae1d1a9a7d923e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.8547316
