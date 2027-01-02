@@ -60,6 +60,7 @@ public class LobbyLevelPortal : MonoBehaviour
     private float cooldownTP;
     private bool jugadorDentro;
     private bool estadoDesbloqueadoActual;
+    private int ultimoSegundoTick = -1;
 
     public bool EstaDesbloqueado => forzarDesbloqueado || LobbyProgression.EstaDesbloqueado(indiceNivel);
 
@@ -103,14 +104,20 @@ public class LobbyLevelPortal : MonoBehaviour
             {
                 jugadorDentro = true;
                 temporizador = tiempoActivacion;
+                ultimoSegundoTick = -1;
                 AjustarIntensidadActiva(true);
             }
 
             temporizador -= Time.deltaTime;
+            int segundos = Mathf.Max(1, Mathf.CeilToInt(temporizador));
+            if (segundos != ultimoSegundoTick)
+            {
+                ultimoSegundoTick = segundos;
+                SFXManager.Play3D(SFXTipo.PortalTick, transform.position, 0.75f, 0f);
+            }
 
             if (etiquetaTexto != null)
             {
-                int segundos = Mathf.Max(1, Mathf.CeilToInt(temporizador));
                 etiquetaTexto.text = $"{nombreNivel}\n<size=75%>TP en {segundos}...</size>";
             }
 
@@ -328,7 +335,9 @@ public class LobbyLevelPortal : MonoBehaviour
         jugadorDentro = false;
         cooldownTP = 1.5f;
         temporizador = tiempoActivacion;
+        ultimoSegundoTick = -1;
         AjustarIntensidadActiva(false);
+        SFXManager.Play3D(SFXTipo.PortalTP, transform.position, 0.95f, 0f);
 
         if (tipoDestino == TipoDestino.TeletransporteLocal)
         {

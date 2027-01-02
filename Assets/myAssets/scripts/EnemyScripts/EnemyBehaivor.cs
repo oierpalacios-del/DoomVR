@@ -211,12 +211,17 @@ public class EnemyBehaivor : MonoBehaviour
 
         if (enemyData.vidaActual <= 0)
         {
+            SFXManager.Play3D(SFXTipo.MuerteEnemigo, transform.position, 0.95f);
             if (spawner != null)
             {
                 spawner.Despawn();
             }
 
             Destroy(gameObject);
+        }
+        else if (amount < 0)
+        {
+            SFXManager.Play3D(SFXTipo.ImpactoEnemigo, transform.position, 0.8f);
         }
     }
 

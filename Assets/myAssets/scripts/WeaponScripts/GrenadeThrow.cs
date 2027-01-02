@@ -171,6 +171,7 @@ public class GrenadeThrow : MonoBehaviour
         exploded = true;
 
         Vector3 impactPoint = collision.GetContact(0).point;
+        SFXManager.Play3D(SFXTipo.ExplosionGranada, impactPoint, 1f);
 
         // Crear las particulas de explosion
         if (explosionPrefab != null)
@@ -184,7 +185,7 @@ public class GrenadeThrow : MonoBehaviour
             Destroy(explosion, 3f);
         }
 
-        // Aplicar daño a los enemigos cercanos
+        // Aplicar daÃ±o a los enemigos cercanos
         Collider[] hits = Physics.OverlapSphere(
             impactPoint,
             explosionRadius
@@ -203,7 +204,7 @@ public class GrenadeThrow : MonoBehaviour
                 enemy.TakeDamage(-explosionDamage);
 
                 Debug.Log(
-                    "Granada ha dañado a: " +
+                    "Granada ha daÃ±ado a: " +
                     enemy.gameObject.name
                 );
             }

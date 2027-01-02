@@ -14,7 +14,16 @@ public class PlayerHealth : MonoBehaviour
         if (StatsManager.Instance.currentHealth <= 0)
         {
             dead = true;
+            SFXManager.Play2D(SFXTipo.MuerteJugador, 1f, 0f);
             gameObject.SetActive(false);
+        }
+        else if (amount < 0)
+        {
+            SFXManager.Play2D(SFXTipo.DanoJugador, 0.9f);
+        }
+        else if (amount > 0)
+        {
+            SFXManager.Play2D(SFXTipo.LootPickup, 0.8f);
         }
         uiUpdater.UpdateVida(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
     }

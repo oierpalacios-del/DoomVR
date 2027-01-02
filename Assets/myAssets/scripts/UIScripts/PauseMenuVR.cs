@@ -646,6 +646,7 @@ public class PauseMenuVR : MonoBehaviour
 
         Button btn = go.AddComponent<Button>();
         btn.targetGraphic = img;
+        btn.onClick.AddListener(() => SFXManager.Play2D(SFXTipo.UIClick, 0.7f));
         btn.onClick.AddListener(accion);
 
         ColorBlock cb = btn.colors;
